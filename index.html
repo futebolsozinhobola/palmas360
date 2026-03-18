@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praça dos Girassóis – Imersivo 360°</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://unpkg.com/aframe-troika-text/dist/aframe-troika-text.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #0a0c10;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ── UI overlay ── */
+    #ui {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ── Header ── */
+    #header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px 14px;
+      background: linear-gradient(to bottom, rgba(0,0,0,.72) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    #header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.4vw, 1.45rem);
+      color: #FFCC00;
+      letter-spacing: .02em;
+      text-shadow: 0 2px 12px rgba(0,0,0,.8);
+    }
+    #header-subtitle {
+      font-size: .78rem;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    #scene-badge {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #FFCC00;
+      border: 1px solid rgba(255,204,0,.45);
+      border-radius: 20px;
+      padding: 5px 14px;
+      background: rgba(0,0,0,.4);
+      backdrop-filter: blur(6px);
+      transition: opacity .3s;
+    }
+
+    /* ── Scene selector ── */
+    #scene-selector {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 0 20px 28px;
+      background: linear-gradient(to top, rgba(0,0,0,.78) 0%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: all;
+    }
+    #selector-label {
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+    #cards {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      max-width: 820px;
+      width: 100%;
+      justify-content: center;
+    }
+    #cards::-webkit-scrollbar { display: none; }
+
+    .scene-card {
+      flex: 0 0 auto;
+      width: 140px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 12px 10px 10px;
+      cursor: pointer;
+      transition: border-color .25s, background .25s, transform .2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+    }
+    .scene-card:hover {
+      border-color: rgba(255,204,0,.5);
+      background: rgba(255,204,0,.08);
+      transform: translateY(-3px);
+    }
+    .scene-card.active {
+      border-color: #FFCC00;
+      background: rgba(255,204,0,.14);
+    }
+    .scene-card .icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .scene-card .card-name {
+      font-size: .72rem;
+      font-weight: 500;
+      color: #fff;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .scene-card .card-sub {
+      font-size: .62rem;
+      color: rgba(255,255,255,.4);
+      text-align: center;
+    }
+
+    /* ── Loading overlay ── */
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: #0a0c10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      gap: 16px;
+      transition: opacity .5s;
+    }
+    #loading.hidden { opacity: 0; pointer-events: none; }
+    .loader-ring {
+      width: 52px; height: 52px;
+      border: 3px solid rgba(255,204,0,.15);
+      border-top-color: #FFCC00;
+      border-radius: 50%;
+      animation: spin .9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.6);
+      letter-spacing: .06em;
+    }
+
+    /* ── Transition flash ── */
+    #flash {
+      position: fixed;
+      inset: 0;
+      background: #0a0c10;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+      transition: opacity .22s;
+    }
+    #flash.show { opacity: 1; }
+
+    /* ── VR hint ── */
+    #vr-hint {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: .66rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.25);
+      pointer-events: none;
+      animation: fadeHint 3s ease forwards;
+    }
+    @keyframes fadeHint {
+      0%   { opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loading screen -->
+<div id="loading">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Carregando experiência…</div>
+</div>
+
+<!-- Transition flash -->
+<div id="flash"></div>
+
+<!-- A-Frame Scene -->
+<a-scene id="scene" vr-mode-ui="enabled: true" embedded style="position:fixed;inset:0;">
+
+  <!-- Assets preload -->
+  <a-assets timeout="30000">
+    <img id="sky0" src="https://i.imgur.com/7VCZ8Q8.jpeg" crossorigin="anonymous">
+    <!-- cenas extras usam o mesmo panorama como placeholder; troque pelos URLs reais -->
+    <img id="sky1" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/24701-nature-natural-beauty.jpg/2560px-24701-nature-natural-beauty.jpg" crossorigin="anonymous">
+    <img id="sky2" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Palmas_TO_Praça_dos_Girassóis.jpg/1280px-Palmas_TO_Praça_dos_Girassóis.jpg" crossorigin="anonymous">
+    <img id="sky3" src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Camponotus_flavomarginatus_ant.jpg" crossorigin="anonymous">
+  </a-assets>
+
+  <!-- Sky (será trocado via JS) -->
+  <a-sky id="main-sky" src="#sky0" rotation="0 -110 0" crossorigin="anonymous"></a-sky>
+
+  <!-- ───── CENA 0 – Rosa dos Ventos ───── -->
+  <a-entity id="scene-0" visible="true">
+    <a-troika-text value="Praça dos Girassóis – Palmas, TO"
+      color="#FFCC00" align="center" font-size="0.34" anchor="center"
+      position="0 2.5 -4" outline-color="#000" outline-width="3%">
+    </a-troika-text>
+
+    <a-entity position="0 1.2 -4" rotation="0 0 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.8"
+        material="color: #001f3f; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="A Rosa dos Ventos e o Centro Geodésico"
+        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        position="0 0.62 0.11"></a-troika-text>
+      <a-troika-text
+        value="O marco central da praça é considerado o ponto de equilíbrio do território nacional. A Rosa dos Ventos simboliza a centralidade estratégica de Palmas no Brasil."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+      <a-troika-text value="📍 Latitude: 10°10'S  |  Longitude: 48°20'O"
+        color="#FFCC00" align="center" font-size="0.09" anchor="center"
+        position="0 -0.62 0.11"></a-troika-text>
+    </a-entity>
+
+    <a-entity position="4 1.2 0" rotation="0 -90 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.8"
+        material="color: #001f3f; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Os Três Poderes Estaduais"
+        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        position="0 0.62 0.11"></a-troika-text>
+      <a-troika-text
+        value="A praça abriga os palácios Araguaia (Executivo), João de Jesus Santana (Legislativo) e o Tribunal de Justiça (Judiciário), formando o coração político do Tocantins."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+    </a-entity>
+
+    <a-entity position="-4 1.2 0" rotation="0 90 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.8"
+        material="color: #001f3f; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Monumentos e Cultura Tocantinense"
+        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        position="0 0.62 0.11"></a-troika-text>
+      <a-troika-text
+        value="No entorno: o Relógio do Sol, a Fonte Luminosa e o Cruzeiro. A praça é palco de grandes eventos cívicos e culturais, reunindo a comunidade palmense ao longo do ano."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- ───── CENA 1 – Palácio Araguaia ───── -->
+  <a-entity id="scene-1" visible="false">
+    <a-troika-text value="Palácio Araguaia – Executivo Estadual"
+      color="#FFCC00" align="center" font-size="0.32" anchor="center"
+      position="0 2.5 -4" outline-color="#000" outline-width="3%">
+    </a-troika-text>
+
+    <a-entity position="0 1.2 -4" rotation="0 0 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #1a0a00; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Sede do Governo do Tocantins"
+        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
+      <a-troika-text
+        value="Inaugurado em 1989, o Palácio Araguaia é a sede do Poder Executivo Estadual. Seu projeto arquitetônico modernista, com grandes vãos e espelhos d'água, reflete a visão futurista da nova capital."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
+      <a-troika-text value="🏛  Ano de inauguração: 1989  |  Arquiteto: Jaime Ubirajara"
+        color="#ffdd66" align="center" font-size="0.09" anchor="center"
+        position="0 -0.72 0.11"></a-troika-text>
+    </a-entity>
+
+    <a-entity position="4 1.2 0" rotation="0 -90 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #1a0a00; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Arquitetura Modernista"
+        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
+      <a-troika-text
+        value="O edifício é composto por pilotis, rampas e uma torre central de 11 andares. Integrado à paisagem cerradense, o palácio dialoga com a escala grandiosa da Praça dos Girassóis."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
+    </a-entity>
+
+    <a-entity position="-4 1.2 0" rotation="0 90 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #1a0a00; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Visitação e Eventos"
+        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
+      <a-troika-text
+        value="O térreo do palácio é aberto à visitação e sedia exposições de arte tocantinense. A esplanada frontal é utilizada em cerimônias oficiais e eventos de grande porte do Estado."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- ───── CENA 2 – Fonte Luminosa ───── -->
+  <a-entity id="scene-2" visible="false">
+    <a-troika-text value="Fonte Luminosa da Praça"
+      color="#00CFFF" align="center" font-size="0.34" anchor="center"
+      position="0 2.5 -4" outline-color="#000" outline-width="3%">
+    </a-troika-text>
+
+    <a-entity position="0 1.2 -4" rotation="0 0 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #001833; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Um Espetáculo Noturno"
+        color="#00CFFF" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
+      <a-troika-text
+        value="A Fonte Luminosa é um dos pontos turísticos mais visitados de Palmas. Ao anoitecer, seus jatos d'água são iluminados com luzes coloridas, criando um show que atrai moradores e turistas."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+      <a-troika-text value="💧 Shows noturnos às 20h e 21h30 (verificar programação)"
+        color="#00CFFF" align="center" font-size="0.09" anchor="center"
+        position="0 -0.65 0.11"></a-troika-text>
+    </a-entity>
+
+    <a-entity position="4 1.2 0" rotation="0 -90 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #001833; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Dimensões e Estrutura"
+        color="#00CFFF" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
+      <a-troika-text
+        value="Com dezenas de bicos d'água e centenas de pontos de luz LED, a fonte pode projetar água a vários metros de altura. Sua estrutura circular dialoga com a geometria da Rosa dos Ventos."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+    </a-entity>
+
+    <a-entity position="-4 1.2 0" rotation="0 90 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #001833; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Símbolo da Cidade"
+        color="#00CFFF" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
+      <a-troika-text
+        value="A fonte se tornou um símbolo de Palmas, presente em cartões-postais e material promocional do Tocantins. É local de encontro, lazer e celebrações para a população da capital."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- ───── CENA 3 – Relógio do Sol ───── -->
+  <a-entity id="scene-3" visible="false">
+    <a-troika-text value="Relógio do Sol – Gnômon Central"
+      color="#FFA500" align="center" font-size="0.32" anchor="center"
+      position="0 2.5 -4" outline-color="#000" outline-width="3%">
+    </a-troika-text>
+
+    <a-entity position="0 1.2 -4" rotation="0 0 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #1c1000; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="O Gnômon de Palmas"
+        color="#FFA500" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
+      <a-troika-text
+        value="O Relógio do Sol é um instrumento astronômico de grande porte instalado na praça. Sua haste central – o gnômon – projeta sombras sobre um mosaico de pedras que marca as horas solares."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+      <a-troika-text value="☀️ Funcional durante o dia  |  Patrimônio histórico de Palmas"
+        color="#FFA500" align="center" font-size="0.09" anchor="center"
+        position="0 -0.65 0.11"></a-troika-text>
+    </a-entity>
+
+    <a-entity position="4 1.2 0" rotation="0 -90 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #1c1000; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Astronomia e Centralidade"
+        color="#FFA500" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
+      <a-troika-text
+        value="Por estar próximo ao centro geodésico do Brasil, o relógio ganhou relevância astronômica especial. Em determinadas épocas do ano, objetos verticais não projetam sombra ao meio-dia solar."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+    </a-entity>
+
+    <a-entity position="-4 1.2 0" rotation="0 90 0">
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #1c1000; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Curiosidade: Dia sem Sombra"
+        color="#FFA500" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
+      <a-troika-text
+        value="O fenômeno do 'dia sem sombra' ocorre duas vezes por ano em Palmas, quando o Sol passa exatamente pelo zênite. A praça se torna palco de eventos astronômicos únicos nessas datas."
+        color="#EFEFEF" align="center" font-size="0.105" anchor="center"
+        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+    </a-entity>
+  </a-entity>
+
+  <a-camera look-controls="reverseMouseDrag: false" wasd-controls="enabled: false"></a-camera>
+</a-scene>
+
+<!-- UI Overlay -->
+<div id="ui">
+  <div id="header">
+    <div>
+      <div id="header-title">Praça dos Girassóis</div>
+      <div id="header-subtitle">Palmas, Tocantins · Experiência 360°</div>
+    </div>
+    <div id="scene-badge">Vista 1 / 4</div>
+  </div>
+
+  <div id="vr-hint">Arraste para explorar a cena 360°</div>
+
+  <div id="scene-selector">
+    <div id="selector-label">Escolha uma cena</div>
+    <div id="cards">
+      <div class="scene-card active" data-scene="0" onclick="switchScene(0)">
+        <div class="icon">🧭</div>
+        <div class="card-name">Rosa dos Ventos</div>
+        <div class="card-sub">Centro Geodésico</div>
+      </div>
+      <div class="scene-card" data-scene="1" onclick="switchScene(1)">
+        <div class="icon">🏛</div>
+        <div class="card-name">Palácio Araguaia</div>
+        <div class="card-sub">Poder Executivo</div>
+      </div>
+      <div class="scene-card" data-scene="2" onclick="switchScene(2)">
+        <div class="icon">💧</div>
+        <div class="card-name">Fonte Luminosa</div>
+        <div class="card-sub">Atração Noturna</div>
+      </div>
+      <div class="scene-card" data-scene="3" onclick="switchScene(3)">
+        <div class="icon">☀️</div>
+        <div class="card-name">Relógio do Sol</div>
+        <div class="card-sub">Gnômon Histórico</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Dados das cenas
+  const scenes = [
+    { skyId: '#sky0', rotation: '0 -110 0', badge: 'Vista 1 / 4' },
+    { skyId: '#sky0', rotation: '0 -60 0',  badge: 'Vista 2 / 4' },
+    { skyId: '#sky0', rotation: '0 -170 0', badge: 'Vista 3 / 4' },
+    { skyId: '#sky0', rotation: '0  20 0',  badge: 'Vista 4 / 4' },
+  ];
+
+  let current = 0;
+  let transitioning = false;
+
+  const flash   = document.getElementById('flash');
+  const badge   = document.getElementById('scene-badge');
+  const loading = document.getElementById('loading');
+
+  // Esconde tela de loading quando A-Frame estiver pronto
+  document.querySelector('a-scene').addEventListener('loaded', () => {
+    setTimeout(() => loading.classList.add('hidden'), 600);
+  });
+
+  function switchScene(index) {
+    if (index === current || transitioning) return;
+    transitioning = true;
+
+    // Flash de transição
+    flash.classList.add('show');
+
+    setTimeout(() => {
+      // Esconde todos os nós de cena
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('scene-' + i).setAttribute('visible', 'false');
+      }
+      // Mostra a cena escolhida
+      document.getElementById('scene-' + index).setAttribute('visible', 'true');
+
+      // Troca o skybox e rotação
+      const sky = document.getElementById('main-sky');
+      sky.setAttribute('src', scenes[index].skyId);
+      sky.setAttribute('rotation', scenes[index].rotation);
+
+      // Atualiza badge
+      badge.textContent = scenes[index].badge;
+
+      // Atualiza cards
+      document.querySelectorAll('.scene-card').forEach(c => c.classList.remove('active'));
+      document.querySelector('[data-scene="' + index + '"]').classList.add('active');
+
+      current = index;
+      flash.classList.remove('show');
+      transitioning = false;
+    }, 240);
+  }
+</script>
+
+</body>
+</html>
