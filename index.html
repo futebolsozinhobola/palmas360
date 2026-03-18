@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praça dos Girassóis – Imersivo 360°</title>
+  <title>Praia da Graciosa – Imersivo 360°</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://unpkg.com/aframe-troika-text/dist/aframe-troika-text.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -214,201 +214,212 @@
 
   <!-- Assets preload -->
   <a-assets timeout="30000">
-    <img id="sky0" src="https://imgur.com/a/rk7zhBV.jpeg" crossorigin="anonymous">
-    <!-- cenas extras usam o mesmo panorama como placeholder; troque pelos URLs reais -->
-    <img id="sky1" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/24701-nature-natural-beauty.jpg/2560px-24701-nature-natural-beauty.jpg" crossorigin="anonymous">
-    <img id="sky2" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Palmas_TO_Praça_dos_Girassóis.jpg/1280px-Palmas_TO_Praça_dos_Girassóis.jpg" crossorigin="anonymous">
-    <img id="sky3" src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Camponotus_flavomarginatus_ant.jpg" crossorigin="anonymous">
+    <img id="sky0" src="https://i.imgur.com/cc2GrBO.jpeg" crossorigin="anonymous">
+    <img id="sky1" src="https://i.imgur.com/cc2GrBO.jpeg" crossorigin="anonymous">
+    <img id="sky2" src="https://i.imgur.com/cc2GrBO.jpeg" crossorigin="anonymous">
+    <img id="sky3" src="https://i.imgur.com/cc2GrBO.jpeg" crossorigin="anonymous">
   </a-assets>
 
-  <!-- Sky (será trocado via JS) -->
-  <a-sky id="main-sky" src="#sky0" rotation="0 -110 0" crossorigin="anonymous"></a-sky>
+  <!-- Sky (trocado via JS) -->
+  <a-sky id="main-sky" src="#sky0" rotation="0 -130 0" crossorigin="anonymous"></a-sky>
 
-  <!-- ───── CENA 0 – Rosa dos Ventos ───── -->
+  <!-- ───── CENA 0 – Praia da Graciosa (Orla) ───── -->
   <a-entity id="scene-0" visible="true">
-    <a-troika-text value="Praça dos Girassóis – Palmas, TO"
-      color="#FFCC00" align="center" font-size="0.34" anchor="center"
-      position="0 2.5 -4" outline-color="#000" outline-width="3%">
+    <a-troika-text value="Praia da Graciosa – Palmas, TO"
+      color="#00DFFF" align="center" font-size="0.34" anchor="center"
+      position="0 2.5 -4" outline-color="#003344" outline-width="3%">
     </a-troika-text>
 
+    <!-- Frente -->
     <a-entity position="0 1.2 -4" rotation="0 0 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.8"
-        material="color: #001f3f; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="A Rosa dos Ventos e o Centro Geodésico"
-        color="#FFCC00" align="center" font-size="0.17" anchor="center"
-        position="0 0.62 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #002233; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="A Orla da Graciosa"
+        color="#00DFFF" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
       <a-troika-text
-        value="O marco central da praça é considerado o ponto de equilíbrio do território nacional. A Rosa dos Ventos simboliza a centralidade estratégica de Palmas no Brasil."
+        value="Principal cartão-postal de Palmas, a Praia da Graciosa tem 520 metros de orla às margens do Lago de Palmas. O lago foi formado pela Usina Hidrelétrica Luís Eduardo Magalhães, sobre o Rio Tocantins."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
         max-width="3.1" position="0 0.05 0.11"></a-troika-text>
-      <a-troika-text value="📍 Latitude: 10°10'S  |  Longitude: 48°20'O"
-        color="#FFCC00" align="center" font-size="0.09" anchor="center"
-        position="0 -0.62 0.11"></a-troika-text>
+      <a-troika-text value="🏖  Acesso pela Av. Juscelino Kubitschek, sentido oeste"
+        color="#00DFFF" align="center" font-size="0.09" anchor="center"
+        position="0 -0.65 0.11"></a-troika-text>
     </a-entity>
 
+    <!-- Direita -->
     <a-entity position="4 1.2 0" rotation="0 -90 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.8"
-        material="color: #001f3f; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Os Três Poderes Estaduais"
-        color="#FFCC00" align="center" font-size="0.17" anchor="center"
-        position="0 0.62 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #002233; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Estrutura e Lazer"
+        color="#00DFFF" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
       <a-troika-text
-        value="A praça abriga os palácios Araguaia (Executivo), João de Jesus Santana (Legislativo) e o Tribunal de Justiça (Judiciário), formando o coração político do Tocantins."
+        value="A praia conta com quiosques e restaurantes com culinária tocantinense, marina com atracadouro, pier, playground, quadras esportivas, 1200 m de ciclovia e 500 m de pista de cooper."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
         max-width="3.1" position="0 0.05 0.11"></a-troika-text>
     </a-entity>
 
+    <!-- Esquerda -->
     <a-entity position="-4 1.2 0" rotation="0 90 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.8"
-        material="color: #001f3f; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Monumentos e Cultura Tocantinense"
-        color="#FFCC00" align="center" font-size="0.17" anchor="center"
-        position="0 0.62 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
+        material="color: #002233; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Esportes e Eventos"
+        color="#00DFFF" align="center" font-size="0.17" anchor="center"
+        position="0 0.65 0.11"></a-troika-text>
       <a-troika-text
-        value="No entorno: o Relógio do Sol, a Fonte Luminosa e o Cruzeiro. A praça é palco de grandes eventos cívicos e culturais, reunindo a comunidade palmense ao longo do ano."
+        value="Ideal para stand-up paddle, canoagem, caiaque e ciclismo. A Graciosa é palco da virada de ano de Palmas, do Festival de Pipas, da Meia Maratona do Tocantins e dos Jogos Mundiais dos Povos Indígenas."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
         max-width="3.1" position="0 0.05 0.11"></a-troika-text>
     </a-entity>
   </a-entity>
 
-  <!-- ───── CENA 1 – Palácio Araguaia ───── -->
+  <!-- ───── CENA 1 – Monumento à Consciência ───── -->
   <a-entity id="scene-1" visible="false">
-    <a-troika-text value="Palácio Araguaia – Executivo Estadual"
-      color="#FFCC00" align="center" font-size="0.32" anchor="center"
-      position="0 2.5 -4" outline-color="#000" outline-width="3%">
+    <a-troika-text value="Monumento à Consciência"
+      color="#FFD700" align="center" font-size="0.32" anchor="center"
+      position="0 2.5 -4" outline-color="#2a1a00" outline-width="3%">
     </a-troika-text>
 
+    <!-- Frente -->
     <a-entity position="0 1.2 -4" rotation="0 0 0">
       <a-entity geometry="primitive: plane; width: 3.5; height: 2"
-        material="color: #1a0a00; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Sede do Governo do Tocantins"
-        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        material="color: #1a1000; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="O Obelisco da Graciosa"
+        color="#FFD700" align="center" font-size="0.17" anchor="center"
         position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="Inaugurado em 1989, o Palácio Araguaia é a sede do Poder Executivo Estadual. Seu projeto arquitetônico modernista, com grandes vãos e espelhos d'água, reflete a visão futurista da nova capital."
+        value="Na orla da Graciosa ergue-se um obelisco de 12,38 metros de altura com quatro faces. Cada face traz uma obra artística ligada a elementos da natureza: Consciência, Homem, Água e Terra, Vento e Fogo."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
         max-width="3.1" position="0 0.1 0.11"></a-troika-text>
-      <a-troika-text value="🏛  Ano de inauguração: 1989  |  Arquiteto: Jaime Ubirajara"
-        color="#ffdd66" align="center" font-size="0.09" anchor="center"
+      <a-troika-text value="📐  Altura: 12,38 m  |  Formato: obelisco de quatro faces"
+        color="#FFD700" align="center" font-size="0.09" anchor="center"
         position="0 -0.72 0.11"></a-troika-text>
     </a-entity>
 
+    <!-- Direita -->
     <a-entity position="4 1.2 0" rotation="0 -90 0">
       <a-entity geometry="primitive: plane; width: 3.5; height: 2"
-        material="color: #1a0a00; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Arquitetura Modernista"
-        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        material="color: #1a1000; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="As Quatro Faces"
+        color="#FFD700" align="center" font-size="0.17" anchor="center"
         position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="O edifício é composto por pilotis, rampas e uma torre central de 11 andares. Integrado à paisagem cerradense, o palácio dialoga com a escala grandiosa da Praça dos Girassóis."
+        value="1ª face: Monumento à Consciência. 2ª face: Homem. 3ª face: Água e Terra. 4ª face: Vento e Fogo. As obras dialogam com a identidade do cerrado tocantinense e a espiritualidade dos povos originários da região."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
         max-width="3.1" position="0 0.1 0.11"></a-troika-text>
     </a-entity>
 
+    <!-- Esquerda -->
     <a-entity position="-4 1.2 0" rotation="0 90 0">
       <a-entity geometry="primitive: plane; width: 3.5; height: 2"
-        material="color: #1a0a00; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Visitação e Eventos"
-        color="#FFCC00" align="center" font-size="0.17" anchor="center"
+        material="color: #1a1000; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Arte à Beira do Lago"
+        color="#FFD700" align="center" font-size="0.17" anchor="center"
         position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="O térreo do palácio é aberto à visitação e sedia exposições de arte tocantinense. A esplanada frontal é utilizada em cerimônias oficiais e eventos de grande porte do Estado."
+        value="O monumento integra o conjunto paisagístico da orla revitalizada em 2016. Localizado em posição de destaque na praia, ele pode ser contemplado tanto do calçadão quanto de flutuantes no Lago de Palmas."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
         max-width="3.1" position="0 0.1 0.11"></a-troika-text>
     </a-entity>
   </a-entity>
 
-  <!-- ───── CENA 2 – Fonte Luminosa ───── -->
+  <!-- ───── CENA 2 – Ponte Siqueira Campos (curiosidades) ───── -->
   <a-entity id="scene-2" visible="false">
-    <a-troika-text value="Fonte Luminosa da Praça"
-      color="#00CFFF" align="center" font-size="0.34" anchor="center"
-      position="0 2.5 -4" outline-color="#000" outline-width="3%">
+    <a-troika-text value="Ponte Siqueira Campos"
+      color="#7FFFB0" align="center" font-size="0.32" anchor="center"
+      position="0 2.5 -4" outline-color="#002211" outline-width="3%">
     </a-troika-text>
 
+    <!-- Frente -->
     <a-entity position="0 1.2 -4" rotation="0 0 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
-        material="color: #001833; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Um Espetáculo Noturno"
-        color="#00CFFF" align="center" font-size="0.17" anchor="center"
-        position="0 0.65 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #001a10; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="A Ponte Vista da Graciosa"
+        color="#7FFFB0" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="A Fonte Luminosa é um dos pontos turísticos mais visitados de Palmas. Ao anoitecer, seus jatos d'água são iluminados com luzes coloridas, criando um show que atrai moradores e turistas."
+        value="Visível da Praia da Graciosa, a Ponte Governador Siqueira Campos (também chamada Ponte da Amizade e Integração Nacional) liga Palmas ao distrito de Luzimangues sobre o Rio Tocantins, na rodovia TO-080."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
-        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
-      <a-troika-text value="💧 Shows noturnos às 20h e 21h30 (verificar programação)"
-        color="#00CFFF" align="center" font-size="0.09" anchor="center"
-        position="0 -0.65 0.11"></a-troika-text>
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
+      <a-troika-text value="🌉  Custo: R$ 146 milhões  |  Formato: causeway"
+        color="#7FFFB0" align="center" font-size="0.09" anchor="center"
+        position="0 -0.72 0.11"></a-troika-text>
     </a-entity>
 
+    <!-- Direita -->
     <a-entity position="4 1.2 0" rotation="0 -90 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
-        material="color: #001833; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Dimensões e Estrutura"
-        color="#00CFFF" align="center" font-size="0.17" anchor="center"
-        position="0 0.65 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #001a10; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="A 2ª Maior Causeway do Brasil"
+        color="#7FFFB0" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="Com dezenas de bicos d'água e centenas de pontos de luz LED, a fonte pode projetar água a vários metros de altura. Sua estrutura circular dialoga com a geometria da Rosa dos Ventos."
+        value="A ponte percorre 8 km sobre o lago da UHE Lajeado, com um vão principal de 1,042 km. É a segunda maior ponte no formato causeway do Brasil, perdendo apenas para a Ponte Hélio Serejo. Fica a 25 metros acima do nível do lago."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
-        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
     </a-entity>
 
+    <!-- Esquerda -->
     <a-entity position="-4 1.2 0" rotation="0 90 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
-        material="color: #001833; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Símbolo da Cidade"
-        color="#00CFFF" align="center" font-size="0.17" anchor="center"
-        position="0 0.65 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #001a10; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Mais de 100 mil Morcegos!"
+        color="#7FFFB0" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="A fonte se tornou um símbolo de Palmas, presente em cartões-postais e material promocional do Tocantins. É local de encontro, lazer e celebrações para a população da capital."
+        value="Os gabiões da ponte abrigam a maior colônia de morcegos-de-cauda-larga (Nyctinomops laticaudatus) registrada no Brasil: mais de 100 mil indivíduos. O fenômeno é comparado à famosa ponte de Austin, Texas."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
-        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
     </a-entity>
   </a-entity>
 
-  <!-- ───── CENA 3 – Relógio do Sol ───── -->
+  <!-- ───── CENA 3 – Pôr do Sol e Lago (curiosidades da ponte) ───── -->
   <a-entity id="scene-3" visible="false">
-    <a-troika-text value="Relógio do Sol – Gnômon Central"
-      color="#FFA500" align="center" font-size="0.32" anchor="center"
-      position="0 2.5 -4" outline-color="#000" outline-width="3%">
+    <a-troika-text value="Lago de Palmas ao Entardecer"
+      color="#FF9A3C" align="center" font-size="0.30" anchor="center"
+      position="0 2.5 -4" outline-color="#2a0a00" outline-width="3%">
     </a-troika-text>
 
+    <!-- Frente -->
     <a-entity position="0 1.2 -4" rotation="0 0 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
-        material="color: #1c1000; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="O Gnômon de Palmas"
-        color="#FFA500" align="center" font-size="0.17" anchor="center"
-        position="0 0.65 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #1c0a00; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="O Melhor Pôr do Sol de Palmas"
+        color="#FF9A3C" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="O Relógio do Sol é um instrumento astronômico de grande porte instalado na praça. Sua haste central – o gnômon – projeta sombras sobre um mosaico de pedras que marca as horas solares."
+        value="A Praia da Graciosa é famosa pelo pôr do sol sobre o Lago de Palmas. O espelho d'água reflete as cores do céu e a silhueta da Ponte Siqueira Campos ao fundo, criando um dos panoramas mais fotografados do Tocantins."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
-        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
-      <a-troika-text value="☀️ Funcional durante o dia  |  Patrimônio histórico de Palmas"
-        color="#FFA500" align="center" font-size="0.09" anchor="center"
-        position="0 -0.65 0.11"></a-troika-text>
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
+      <a-troika-text value="🌅  Melhor época: maio a setembro (estação seca)"
+        color="#FF9A3C" align="center" font-size="0.09" anchor="center"
+        position="0 -0.72 0.11"></a-troika-text>
     </a-entity>
 
+    <!-- Direita -->
     <a-entity position="4 1.2 0" rotation="0 -90 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
-        material="color: #1c1000; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Astronomia e Centralidade"
-        color="#FFA500" align="center" font-size="0.17" anchor="center"
-        position="0 0.65 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #1c0a00; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="O Lago e a Ponte"
+        color="#FF9A3C" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="Por estar próximo ao centro geodésico do Brasil, o relógio ganhou relevância astronômica especial. Em determinadas épocas do ano, objetos verticais não projetam sombra ao meio-dia solar."
+        value="O Lago de Palmas tem 172 km de extensão e 626 km² de área. A Ponte Siqueira Campos interliga as regiões Norte e Nordeste pelo centro geodésico do Brasil, conectando a BR-153 à futura BR-010 (Belém–Brasília)."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
-        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
     </a-entity>
 
+    <!-- Esquerda -->
     <a-entity position="-4 1.2 0" rotation="0 90 0">
-      <a-entity geometry="primitive: plane; width: 3.5; height: 1.9"
-        material="color: #1c1000; opacity: 0.88; transparent: true;"></a-entity>
-      <a-troika-text value="Curiosidade: Dia sem Sombra"
-        color="#FFA500" align="center" font-size="0.17" anchor="center"
-        position="0 0.65 0.11"></a-troika-text>
+      <a-entity geometry="primitive: plane; width: 3.5; height: 2"
+        material="color: #1c0a00; opacity: 0.88; transparent: true;"></a-entity>
+      <a-troika-text value="Flutuantes e Ilha Canela"
+        color="#FF9A3C" align="center" font-size="0.17" anchor="center"
+        position="0 0.72 0.11"></a-troika-text>
       <a-troika-text
-        value="O fenômeno do 'dia sem sombra' ocorre duas vezes por ano em Palmas, quando o Sol passa exatamente pelo zênite. A praça se torna palco de eventos astronômicos únicos nessas datas."
+        value="A 3 km da Graciosa, a Ilha Canela é acessível de barco e oferece bar, banheiros e quiosques. Os passeios de flutuante permitem combinar gastronomia e paisagem no lago ao entardecer."
         color="#EFEFEF" align="center" font-size="0.105" anchor="center"
-        max-width="3.1" position="0 0.05 0.11"></a-troika-text>
+        max-width="3.1" position="0 0.1 0.11"></a-troika-text>
     </a-entity>
   </a-entity>
 
@@ -419,7 +430,7 @@
 <div id="ui">
   <div id="header">
     <div>
-      <div id="header-title">Praça dos Girassóis</div>
+      <div id="header-title">Praia da Graciosa</div>
       <div id="header-subtitle">Palmas, Tocantins · Experiência 360°</div>
     </div>
     <div id="scene-badge">Vista 1 / 4</div>
@@ -431,36 +442,36 @@
     <div id="selector-label">Escolha uma cena</div>
     <div id="cards">
       <div class="scene-card active" data-scene="0" onclick="switchScene(0)">
-        <div class="icon">🧭</div>
-        <div class="card-name">Rosa dos Ventos</div>
-        <div class="card-sub">Centro Geodésico</div>
+        <div class="icon">🏖</div>
+        <div class="card-name">Orla da Graciosa</div>
+        <div class="card-sub">Praia do Lago</div>
       </div>
       <div class="scene-card" data-scene="1" onclick="switchScene(1)">
-        <div class="icon">🏛</div>
-        <div class="card-name">Palácio Araguaia</div>
-        <div class="card-sub">Poder Executivo</div>
+        <div class="icon">🗿</div>
+        <div class="card-name">Monumento à Consciência</div>
+        <div class="card-sub">Obelisco 4 faces</div>
       </div>
       <div class="scene-card" data-scene="2" onclick="switchScene(2)">
-        <div class="icon">💧</div>
-        <div class="card-name">Fonte Luminosa</div>
-        <div class="card-sub">Atração Noturna</div>
+        <div class="icon">🌉</div>
+        <div class="card-name">Ponte Siqueira Campos</div>
+        <div class="card-sub">Curiosidades</div>
       </div>
       <div class="scene-card" data-scene="3" onclick="switchScene(3)">
-        <div class="icon">☀️</div>
-        <div class="card-name">Relógio do Sol</div>
-        <div class="card-sub">Gnômon Histórico</div>
+        <div class="icon">🌅</div>
+        <div class="card-name">Pôr do Sol no Lago</div>
+        <div class="card-sub">Ilha e Flutuantes</div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-  // Dados das cenas
+  // Dados das cenas — troque skyId e rotation quando tiver fotos 360° reais de cada local
   const scenes = [
-    { skyId: '#sky0', rotation: '0 -110 0', badge: 'Vista 1 / 4' },
-    { skyId: '#sky0', rotation: '0 -60 0',  badge: 'Vista 2 / 4' },
-    { skyId: '#sky0', rotation: '0 -170 0', badge: 'Vista 3 / 4' },
-    { skyId: '#sky0', rotation: '0  20 0',  badge: 'Vista 4 / 4' },
+    { skyId: '#sky0', rotation: '0 -130 0', badge: 'Vista 1 / 4' },
+    { skyId: '#sky1', rotation: '0  -90 0', badge: 'Vista 2 / 4' },
+    { skyId: '#sky2', rotation: '0  -50 0', badge: 'Vista 3 / 4' },
+    { skyId: '#sky3', rotation: '0  160 0', badge: 'Vista 4 / 4' },
   ];
 
   let current = 0;
